@@ -1,0 +1,81 @@
+.firma-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.firma-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.firma-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.firma-table th,
+.firma-table td {
+  text-align: left;
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.firma-table th {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.firma-add {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem 1.1rem 1.15rem;
+  background: #fff;
+}
+
+.firma-add h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+.firma-add form,
+.int-auth form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.firma-add input,
+.int-auth input {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.firma-add button,
+.int-auth button {
+  padding: 0.5rem 0.85rem;
+  border: 0;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.firma-add button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.firma-mini {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,217 @@
+.vc-root {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 80;
+  font-family: "Segoe UI", "IBM Plex Sans", sans-serif;
+}
+
+.vc-fab {
+  border: 0;
+  border-radius: 999px;
+  background: #087a63;
+  color: #fff;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(8, 122, 99, 0.28);
+}
+
+.vc-fab:hover {
+  background: #066451;
+}
+
+.vc-panel {
+  width: min(28rem, calc(100vw - 2rem));
+  background: #fff;
+  border: 1px solid #d5dde5;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(28, 36, 48, 0.16);
+  overflow: hidden;
+}
+
+.vc-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.85rem;
+  background: #f4f8f6;
+  border-bottom: 1px solid #d5dde5;
+}
+
+.vc-panel__head h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.vc-panel__body {
+  padding: 0.75rem 0.85rem 0.85rem;
+}
+
+.vc-hint {
+  margin: 0 0 0.6rem;
+  color: #5c6b7a;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.vc-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
+}
+
+.vc-btn--today {
+  background: #12324a;
+  color: #fff;
+}
+
+.vc-hits {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vc-hits li {
+  margin: 0 0 0.3rem;
+  padding: 0;
+  background: transparent;
+}
+
+.vc-hit {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid #c5d4cc;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0.4rem 0.5rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.vc-hit:hover {
+  border-color: #087a63;
+  background: #f3faf7;
+}
+
+.vc-hit strong {
+  font-size: 0.84rem;
+}
+
+.vc-hit em {
+  display: block;
+  margin-top: 0.15rem;
+  font-style: normal;
+  color: #5c6b7a;
+  font-size: 0.75rem;
+}
+
+.vc-talk-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 0.65rem;
+}
+
+.vc-live {
+  color: #b42318;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.vc-log {
+  max-height: 16rem;
+  overflow: auto;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.vc-log li {
+  margin: 0 0 0.45rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+.vc-log li.is-user {
+  background: #e8f3fa;
+}
+
+.vc-log li.is-assistant {
+  background: #e6f5f0;
+}
+
+.vc-log li.is-error {
+  background: #fdeceb;
+  color: #b42318;
+}
+
+.vc-log li.is-partial {
+  background: #fff4e5;
+  color: #5c6b7a;
+  font-style: italic;
+}
+
+.vc-log li.is-empty {
+  background: transparent;
+  color: #5c6b7a;
+}
+
+.vc-row {
+  display: flex;
+  gap: 0.4rem;
+  align-items: stretch;
+}
+
+.vc-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d5dde5;
+  border-radius: 8px;
+  padding: 0.45rem 0.55rem;
+  font: inherit;
+}
+
+.vc-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.45rem 0.65rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: #eef1f4;
+  color: #1c2430;
+}
+
+.vc-btn--primary {
+  background: #087a63;
+  color: #fff;
+}
+
+.vc-btn--ghost {
+  background: transparent;
+  color: #5c6b7a;
+}
+
+.vc-btn--rec {
+  background: #b42318;
+  color: #fff;
+}
+
+.vc-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.vc-status {
+  margin: 0.45rem 0 0;
+  color: #5c6b7a;
+  font-size: 0.78rem;
+}

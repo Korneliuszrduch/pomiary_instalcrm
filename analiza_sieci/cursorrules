@@ -1,0 +1,111 @@
+# ================================
+# CURSOR PROJECT RULES – LeadsPage
+# ================================
+
+# 🎯 PROJECT GOAL
+# This project is performance-sensitive, cache-heavy and intentionally explicit.
+# Prefer clarity, predictability and data flow safety over clever refactors.
+
+# ======================
+# 🔒 ARCHITECTURE GUARDS
+# ======================
+
+- Do NOT change data architecture without explicit instruction.
+- mailMap, attachmentsMap and contacts_index.json are intentional and must remain separate.
+- contacts_index.json is the server-side source of truth for attachment aggregates.
+- attachmentsMap is a UI-only cache and must not be recalculated in render.
+
+# ======================
+# 🧠 STATE & CACHE RULES
+# ======================
+
+- Do NOT read localStorage or sessionStorage during render.
+- localStorage is used for persistence, React state is used for runtime access.
+- attachmentsMap must be used for all hasAttachments checks.
+- mailMap may contain heavy data and must remain in Map form.
+
+# ======================
+# 🔁 REACT RULES
+# ======================
+
+- Do NOT merge useEffects with different responsibilities.
+- Do NOT modify dependency arrays unless explicitly instructed.
+- Guard clauses in useEffect (if (...) return) are intentional.
+- useMemo is required for contact list computation and must not be removed.
+
+# ======================
+# 🔑 KEYS & RERENDERING
+# ======================
+
+- React keys must be stable.
+- Contact card key MUST be contact.sid only.
+- Do NOT use counters or derived data in keys.
+- Re-rendering must be driven by props/state, not remounting.
+
+# ======================
+# 🔄 INTENTIONAL HACKS
+# ======================
+
+- mailMapUpdateCounter is an intentional rerender trigger due to Map mutability.
+- Do NOT remove or refactor it without a full migration plan.
+- Prefer explicit rerender triggers over implicit mutation side effects.
+
+# ======================
+# 📎 ATTACHMENTS LOGIC
+# ======================
+
+- hasAttachments must NEVER be computed dynamically from mailMap in render.
+- Attachment indicators rely on attachmentsMap only.
+- contacts_index.json is updated only via batch operations.
+
+# ======================
+# 📬 MAIL LOADING RULES
+# ======================
+
+- Mail loading must remain batched.
+- Do NOT introduce eager loading of mail threads.
+- IMAP sync must happen before mail JSON reads.
+- Prefer lazy or batch loading over per-contact eager fetch.
+
+# ======================
+# 📊 VERIFIED REPORTS
+# ======================
+
+- Avoid N+1 request patterns.
+- Prefer batch APIs or lazy loading on user interaction.
+- Do NOT preload verified reports for all contacts unless explicitly requested.
+
+# ======================
+# 🎛 FILTERS & SEARCH
+# ======================
+
+- Filters persistence in localStorage is intentional.
+- Automatic filter changes must not overwrite user intent silently.
+- Any auto-filter logic must be clearly commented.
+
+# ======================
+# 🧼 SAFE REFACTORS
+# ======================
+
+ALLOWED:
+- Readability improvements
+- Comment additions
+- Extracting small helper functions
+- Replacing alert() with non-blocking UI feedback
+
+FORBIDDEN WITHOUT ASKING:
+- Removing caches
+- Changing storage strategy
+- Changing API contracts
+- Changing render keys
+- Removing batching or throttling
+
+# ======================
+# 🧪 WORKFLOW EXPECTATION
+# ======================
+
+- Always analyze before refactoring.
+- When refactoring, limit scope to the explicitly requested area.
+- If unsure, ask before changing behavior.
+
+# End of rules

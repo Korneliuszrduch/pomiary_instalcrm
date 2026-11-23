@@ -1,0 +1,471 @@
+.kj-avail {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0.85rem 0.9rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.kj-avail__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-bottom: 0.45rem;
+}
+
+.kj-avail__title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.kj-avail__nav {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kj-avail__nav:hover {
+  background: #e2e8f0;
+}
+
+.kj-avail__hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.kj-avail__status,
+.kj-avail__error {
+  margin: 0 0 0.65rem;
+  font-size: 0.85rem;
+}
+
+.kj-avail__error {
+  color: #c92a2a;
+}
+
+.kj-avail__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.3rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.kj-avail__dow {
+  min-width: 0;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #64748b;
+  padding: 0.2rem 0;
+}
+
+.kj-avail__day {
+  min-width: 0;
+  min-height: 3.4rem;
+  padding: 0.2rem 0.15rem 0.28rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #94a3b8;
+  font: inherit;
+  font-weight: 700;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08rem;
+}
+
+.kj-avail__day-num {
+  line-height: 1.1;
+}
+
+.kj-avail__day-who,
+.kj-avail__day-free {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.kj-avail__day--empty {
+  border: 0;
+  background: transparent;
+}
+
+.kj-avail__day--free {
+  color: #0f172a;
+  background: #ebfbee;
+  border-color: #8ce99a;
+  cursor: pointer;
+}
+
+.kj-avail__day--free:hover {
+  background: #d3f9d8;
+}
+
+.kj-avail__day--free small,
+.kj-avail__day-free {
+  color: #2f9e44;
+}
+
+.kj-avail__day--booked .kj-avail__day-who,
+.kj-avail__day--booked .kj-avail__day-free,
+.kj-avail__day--booked small,
+.kj-avail__day--meeting .kj-avail__day-who,
+.kj-avail__day--meeting .kj-avail__day-free,
+.kj-avail__day--meeting small {
+  color: #f4fce3;
+}
+
+.kj-avail__day--mixed {
+  color: #0f172a;
+  background: #e7f5ff;
+  border-color: #74c0fc;
+  cursor: pointer;
+}
+
+.kj-avail__day--mixed:hover {
+  background: #d0ebff;
+}
+
+.kj-avail__day--mixed .kj-avail__day-who {
+  color: #1864ab;
+}
+
+.kj-avail__day--mixed .kj-avail__day-free {
+  color: #2b8a3e;
+}
+
+.kj-avail__day--picked,
+.kj-avail__day--selected {
+  outline: 2px solid #228be6;
+  outline-offset: 1px;
+}
+
+.kj-avail__day--past {
+  opacity: 0.55;
+}
+
+.kj-avail__day--past:disabled {
+  cursor: not-allowed;
+}
+
+.kj-avail__slots {
+  margin-top: 0.85rem;
+}
+
+.kj-avail__slots-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.45rem;
+}
+
+.kj-avail__plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kj-avail__row {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.7rem 0.8rem 0.75rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.kj-avail__row-badge {
+  display: inline-block;
+  margin-bottom: 0.28rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.kj-avail__row-time {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 0.15rem;
+}
+
+.kj-avail__row-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.kj-avail__row-meta {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  opacity: 0.9;
+}
+
+.kj-avail__row--booked {
+  background: #8faa22;
+  color: #fff;
+}
+
+.kj-avail__row--booked.kj-avail__row--link {
+  cursor: pointer;
+}
+
+.kj-avail__row--booked.kj-avail__row--link:hover {
+  background: #7d961c;
+}
+
+.kj-avail__row--meeting {
+  background: #2f9e44;
+  color: #fff;
+}
+
+.kj-avail__row--meeting.kj-avail__row--link:hover {
+  background: #2b8a3e;
+}
+
+.kj-avail__row--booked .kj-avail__row-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.kj-avail__row--free {
+  background: #ebfbee;
+  border-color: #8ce99a;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.kj-avail__row--free .kj-avail__row-badge {
+  background: #d3f9d8;
+  color: #2b8a3e;
+}
+
+.kj-avail__row--free:hover:not(:disabled) {
+  background: #d3f9d8;
+}
+
+.kj-avail__row--free:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.kj-avail__row--active {
+  background: #228be6;
+  border-color: #1971c2;
+  color: #fff;
+}
+
+.kj-avail__row--active .kj-avail__row-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.kj-avail__day--booked {
+  color: #fff;
+  background: #8faa22;
+  border-color: #6f8418;
+  cursor: pointer;
+}
+
+.kj-avail__day--booked:hover {
+  background: #7d961c;
+}
+
+.kj-avail__day--meeting {
+  color: #fff;
+  background: #2f9e44;
+  border-color: #2b8a3e;
+  cursor: pointer;
+}
+
+.kj-avail__day--meeting:hover {
+  background: #2b8a3e;
+}
+
+.kj-avail__booked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.kj-avail__booked {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: #8faa22;
+  color: #fff;
+}
+
+.kj-avail__booked-time {
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.9;
+  margin-bottom: 0.25rem;
+}
+
+.kj-avail__booked-body {
+  white-space: pre-wrap;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.kj-avail__booked-loc {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.kj-avail__time-edit {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.8rem 0.85rem;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.kj-avail__time-edit-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.55rem;
+}
+
+.kj-avail__time-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.55rem;
+}
+
+.kj-avail__time-edit-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.kj-avail__time-edit-input {
+  min-width: 8rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.kj-avail__time-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.kj-avail__time-chip {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kj-avail__time-chip:hover {
+  border-color: #228be6;
+  background: #e7f5ff;
+}
+
+.kj-avail__time-chip--on {
+  background: #228be6;
+  border-color: #1971c2;
+  color: #fff;
+}
+
+.kj-avail__time-warn {
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  background: #fff3bf;
+  color: #5c4b00;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (max-width: 767px) {
+  .kj-avail {
+    padding: 0.55rem 0.35rem 0.7rem;
+  }
+
+  .kj-avail__toolbar {
+    gap: 0.3rem;
+  }
+
+  .kj-avail__nav {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .kj-avail__title {
+    font-size: 0.92rem;
+  }
+
+  .kj-avail__hint {
+    font-size: 0.74rem;
+  }
+
+  .kj-avail__grid {
+    gap: 0.16rem;
+  }
+
+  .kj-avail__dow {
+    font-size: 0.65rem;
+  }
+
+  .kj-avail__day {
+    min-height: 2.65rem;
+    padding: 0.12rem 0.04rem 0.16rem;
+  }
+
+  .kj-avail__day-who,
+  .kj-avail__day-free {
+    font-size: 0.52rem;
+  }
+}

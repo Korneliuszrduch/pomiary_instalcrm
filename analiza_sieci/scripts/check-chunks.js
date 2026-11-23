@@ -1,0 +1,15 @@
+const fs = require("fs");
+const path = "dist/assets";
+const files = fs.readdirSync(path);
+const leads = files.find((x) => x.startsWith("LeadsPage") && x.endsWith(".js"));
+const index = files.find((x) => x.startsWith("index") && x.endsWith(".js"));
+const recharts = files.find((x) => x.startsWith("recharts") && x.endsWith(".js"));
+const s = fs.readFileSync(path + "/" + leads, "utf8");
+const idx = fs.readFileSync(path + "/" + index, "utf8");
+console.log("leads", leads, s.length);
+console.log("index", index, idx.length);
+console.log("recharts", recharts, recharts ? fs.statSync(path + "/" + recharts).size : 0);
+console.log("leads includes word recharts:", s.includes("recharts"));
+console.log("leads loads recharts asset:", s.includes("recharts-"));
+console.log("index has lazy Leads:", idx.includes("LeadsPage"));
+console.log("chunks:", files.filter((f) => f.endsWith(".js")).map((f) => f + "=" + fs.statSync(path + "/" + f).size).join("\n"));

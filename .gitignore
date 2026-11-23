@@ -1,0 +1,32 @@
+# Secrets / credentials
+.env
+.env.*
+!.env.example
+.htpasswords/
+**/.htpasswords/
+**/.env
+**/.env.*
+!**/.env.example
+
+# Private keys
+php/keys/
+**/php/keys/
+*.pem
+*.key
+
+# Dependencies / build
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+vendor/
+**/vendor/
+
+# Logs / cache / OS
+*.log
+.cache/
+tmp/
+temp/
+.DS_Store
+Thumbs.db
+Desktop.ini

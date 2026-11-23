@@ -1,0 +1,12 @@
+---
+description: Wybór instrukcji dla projektu crm-react w workspace z wieloma repozytoriami
+alwaysApply: true
+---
+
+# Zakres: crm-react
+
+Stosuj ten odsyłacz tylko gdy zadanie dotyczy `crm-react` lub jego plików. Obecność tego projektu w workspace nie rozszerza zakresu zadania. Gdy pracujesz nad innym projektem, pomiń ten odsyłacz.
+
+Przed edycją przeczytaj `C:\dev\workspace-instructions\AGENTS.md`, następnie `C:\dev\crm-react\AGENTS.md` i wskazane tam źródła dotyczące zadania. Wspólnego pliku nie czytaj drugi raz, jeśli już jest aktualnie w kontekście.
+
+Szczegółowe zasady są w AGENTS, nie w tej kopii. Źródło odsyłacza: `workspace-instructions/cursor-rules/projects/`; aktualizacja przez `scripts/install-to-workspace.ps1`.
